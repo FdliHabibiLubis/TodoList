@@ -1,0 +1,386 @@
+/* Google Fonts - Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #070b13;
+    color: #f8fafc;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Glowing Blobs */
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.blob-1 {
+    top: 5%;
+    left: 10%;
+    width: 350px;
+    height: 350px;
+    background: #0ea5e9;
+    animation: float-blob 20s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+    bottom: 10%;
+    right: 5%;
+    width: 450px;
+    height: 450px;
+    background: #2563eb;
+    animation: float-blob 25s infinite alternate-reverse ease-in-out;
+}
+
+.blob-3 {
+    top: 40%;
+    left: 45%;
+    width: 250px;
+    height: 250px;
+    background: #38bdf8;
+    animation: float-blob 15s infinite alternate ease-in-out;
+}
+
+@keyframes float-blob {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(40px, -60px) scale(1.1);
+    }
+    100% {
+        transform: translate(-30px, 30px) scale(0.9);
+    }
+}
+
+/* Wrapper Layout */
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1050px;
+    padding: 40px 20px;
+    z-index: 1;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #38bdf8 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.2));
+}
+
+header .subtitle {
+    color: #94a3b8;
+    font-size: 1.05rem;
+    font-weight: 300;
+}
+
+/* Glassmorphism Container */
+.container {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.3);
+    width: 100%;
+    transition: box-shadow 0.3s ease;
+}
+
+.container:hover {
+    box-shadow: 0 12px 50px 0 rgba(56, 189, 248, 0.1);
+}
+
+#add-todo {
+    max-width: 650px;
+    margin-bottom: 32px;
+}
+
+.container-header {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #f1f5f9;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Form inputs & structure */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    letter-spacing: 0.3px;
+}
+
+input[type=text], input[type=date] {
+    font-family: 'Poppins', sans-serif;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-size: 1rem;
+    color: #ffffff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input[type=text]::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+input[type=text]:focus, input[type=date]:focus {
+    border-color: #38bdf8;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.25);
+}
+
+/* Date Input Calendar Icon styling */
+input[type=date]::-webkit-calendar-picker-indicator {
+    filter: invert(1) brightness(0.9);
+    cursor: pointer;
+}
+
+/* Submit Button */
+.btn-submit {
+    align-self: flex-end;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(14, 165, 233, 0.25);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(14, 165, 233, 0.4);
+    background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Two Columns List layout */
+.lists-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+}
+
+.list-item {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 100px;
+}
+
+/* Todo Items */
+.item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(56, 189, 248, 0.3);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.item > .inner {
+    flex-grow: 1;
+}
+
+.item > .inner h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.item > .inner p {
+    font-size: 0.85rem;
+    color: #93c5fd;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Calendar Icon before date paragraph */
+.item > .inner p::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="%2393c5fd"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>');
+    background-size: contain;
+}
+
+/* Action Buttons inside Items */
+.check-button, .undo-button, .trash-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background-size: 55% !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* Button variants styling */
+.check-button {
+    background: rgba(16, 185, 129, 0.15) url('../assets/check-outline.svg');
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.check-button:hover {
+    background: rgba(16, 185, 129, 0.3) url('../assets/check-solid.svg');
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.undo-button {
+    background: rgba(245, 158, 11, 0.15) url('../assets/undo-ouline.svg');
+    border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.undo-button:hover {
+    background: rgba(245, 158, 11, 0.3) url('../assets/undo-ouline.svg');
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
+}
+
+.trash-button {
+    background: rgba(239, 68, 68, 0.15) url('../assets/trash-outline.svg');
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.trash-button:hover {
+    background: rgba(239, 68, 68, 0.3) url('../assets/trash-fill.svg');
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+/* Custom Scrollbar for better aesthetic */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive Breakpoints */
+@media only screen and (max-width: 900px) {
+    .lists-wrapper {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+}
+
+@media only screen and (max-width: 600px) {
+    .wrapper {
+        padding: 20px 10px;
+    }
+    
+    header h1 {
+        font-size: 2.2rem;
+    }
+    
+    .container {
+        padding: 20px;
+    }
+    
+    .btn-submit {
+        width: 100%;
+        align-self: stretch;
+    }
+    
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .check-button, .undo-button {
+        align-self: flex-end;
+        margin-left: auto;
+    }
+    
+    .trash-button {
+        align-self: flex-end;
+        margin-left: 8px;
+    }
+}
